@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự đoán vui</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            text-align: center;
+            padding: 50px;
+        }
+        h1 {
+            color: #ff5e62;
+        }
+        .box {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+        }
+        select, button {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            background-color: #ff5e62;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background-color: #ff7e82;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔮 Dự đoán vui 🔮</h1>
+    <div class="box">
+        <label for="gender">Chọn giới tính:</label>
+        <select id="gender">
+            <option value="">-- Chọn --</option>
+            <option value="nam">Nam</option>
+            <option value="nữ">Nữ</option>
+            <option value="gay">Gay</option>
+        </select>
+
+        <label for="skin">Chọn màu da:</label>
+        <select id="skin">
+            <option value="">-- Chọn --</option>
+            <option value="trắng">Trắng</option>
+            <option value="ngăm">Ngăm</option>
+            <option value="đen">Đen</option>
+        </select>
+
+        <button onclick="predict()">Dự đoán</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function predict() {
+            let gender = document.getElementById('gender').value;
+            let skin = document.getElementById('skin').value;
+            let result = document.getElementById('result');
+
+            if (gender === "" || skin === "") {
+                result.innerHTML = "⚠️ Vui lòng chọn đầy đủ thông tin nhé!";
+                return;
+            }
+
+            if (skin === "đen" || gender === "gay") {
+                result.innerHTML = "❌ Kết quả không hợp lệ!";
+            } else {
+                let compliment = "✨ Tuyệt vời! Bạn thật sự là một người cuốn hút và đầy quyết đoán. Không ai có thể cưỡng lại được sức hấp dẫn của bạn ✨";
+                result.innerHTML = compliment;
+            }
+        }
+    </script>
+</body>
+</html>
